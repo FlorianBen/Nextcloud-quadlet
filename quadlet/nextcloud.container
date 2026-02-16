@@ -1,0 +1,17 @@
+[Unit]
+Description=NextCloud instance
+Requires=nextcloud-db.container
+After=nextcloud-db.container
+
+[Container]
+ContainerName=nextcloud
+Image=docker.io/library/nextcloud:32-apache
+AutoUpdate=registry
+Volume=nextcloud.volume:/var/www/html:Z
+Volume=nextcloud-apps.volume:/var/www/html/custom_apps:Z
+Volume=nextcloud-config.volume:/var/www/html/config:Z
+Volume=nextcloud-data.volume:/var/www/html/data:Z
+Pod=nextcloud.pod
+
+[Install]
+WantedBy=default.target

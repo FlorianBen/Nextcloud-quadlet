@@ -1,0 +1,17 @@
+[Unit]
+Description=MariaDB for Nextcloud instance
+
+[Container]
+ContainerName=nextcloud-db
+Image=docker.io/library/mariadb:latest
+AutoUpdate=registry
+Secret=nextcloud-db-secret
+Environment=MARIADB_USER=nextcloud-db-user
+Environment=MARIADB_DATABASE=nextcloud-db
+Environment=MARIADB_PASSWORD=my_cool_secret
+Environment=MARIADB_ROOT_PASSWORD_FILE=/run/secrets/nextcloud-db-secret
+Volume=nextcloud-db.volume:/var/lib/mysql
+Pod=nextcloud.pod
+
+[Install]
+WantedBy=default.target

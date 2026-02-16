@@ -1,0 +1,6 @@
+[Unit]
+Description=NextCloud Pod
+
+[Pod]
+PodName=nextcloud
+Network=nextcloud.network
